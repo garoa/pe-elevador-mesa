@@ -1,6 +1,6 @@
 # Pé elevador para mesa (impressão 3D, paramétrico)
 
-Pés impressos em 3D para elevar uma mesa. O pé redondo da mesa (Ø 50 mm) encaixa num copo com borda de Ø 60 mm. A base é mais larga, para dar estabilidade. O modelo foi feito em [OpenSCAD](https://openscad.org/) e todas as medidas são parâmetros.
+Pés impressos em 3D para elevar uma mesa. O pé redondo da mesa encaixa num furo de Ø 44 mm (medida já com margem), dentro de um copo com borda de Ø 60 mm. A base é mais larga, para dar estabilidade. O modelo foi feito em [OpenSCAD](https://openscad.org/) e todas as medidas são parâmetros.
 
 | Versão baixa (30 mm) | Versão alta (100 mm) |
 |---|---|
@@ -18,7 +18,7 @@ Pés impressos em 3D para elevar uma mesa. O pé redondo da mesa (Ø 50 mm) enca
 ## Geometria
 
 - **Corpo:** cone truncado, da base (Ø 80–90 mm) ao topo (Ø 60 mm).
-- **Encaixe:** furo de Ø 50,6 mm (pé de 50 mm + 0,6 mm de folga), com parede de ~4,7 mm.
+- **Encaixe:** furo de Ø 44 mm (medida do pé já com margem, sem folga extra), com parede de ~8 mm.
 - **Chanfro de entrada** na boca do copo, para o pé entrar com facilidade.
 - **Chanfro na base**, que compensa o "pé de elefante" da primeira camada.
 - **Rebaixo opcional** na base, para colar feltro ou borracha.
@@ -35,8 +35,8 @@ Abra `pe_mesa.scad` no OpenSCAD e use o painel **Customizer** (*Window → Custo
 |---|---|---|
 | `altura_total` | 30 | Altura total da peça (mm) |
 | `prof_encaixe` | 12 | Profundidade do copo (mm) |
-| `diam_pe_mesa` | 50 | Diâmetro real do pé da mesa (meça com paquímetro) |
-| `folga` | 0.6 | Folga no diâmetro (0,4–0,8 para PETG) |
+| `diam_pe_mesa` | 44 | Diâmetro do furo do encaixe (medida do pé, já com margem) |
+| `folga` | 0 | Folga extra somada ao diâmetro (use 0,4–0,8 se medir o pé sem margem) |
 | `diam_topo` | 60 | Diâmetro externo no topo |
 | `diam_base` | 80 | Diâmetro da base |
 | `altura_rodape` | 4 | Trecho cilíndrico da base antes do cone |
@@ -64,7 +64,7 @@ openscad -o teste_encaixe.stl -D modo_teste=true pe_mesa.scad
 
 A carga alvo é **40 kg distribuídos em 4 pés**, ou seja, ~10 kg (~100 N) por pé.
 
-Essa força se espalha por uma área de ~20 cm², o que dá uma tensão de ~0,05 MPa. O PETG aguenta mais de 40 MPa em compressão, então a margem é de centenas de vezes, mesmo com alguém se apoiando na mesa.
+Essa força se espalha por uma área de ~15 cm² (círculo de Ø 44 mm), o que dá uma tensão de ~0,05 MPa. O PETG aguenta mais de 40 MPa em compressão, então a margem é de centenas de vezes, mesmo com alguém se apoiando na mesa.
 
 O ponto crítico não é a compressão. Na versão alta, o risco é a **força lateral** (mesa empurrada), que tende a separar as camadas. Por isso a configuração abaixo dá prioridade a paredes grossas e boa adesão entre camadas, e não a muito preenchimento. Um encaixe mais fundo (25–30 mm) também ajuda a segurar o balanço lateral.
 
@@ -87,7 +87,7 @@ O ponto crítico não é a compressão. Na versão alta, o risco é a **força l
 
 ## Passo a passo
 
-1. Meça o pé da mesa com paquímetro e ajuste `diam_pe_mesa`.
-2. Imprima o `teste_encaixe.stl` e ajuste `folga` até o encaixe ficar justo, mas sem forçar.
+1. Meça o pé da mesa com paquímetro e ajuste `diam_pe_mesa` (o padrão, 44 mm, já inclui margem).
+2. Imprima o `teste_encaixe.stl` e, se precisar, ajuste `folga` até o encaixe ficar justo, mas sem forçar.
 3. Gere o STL final e imprima 4 unidades.
 4. Opcional: cole feltro ou borracha na base (use `diam_feltro = 70` para criar o rebaixo).

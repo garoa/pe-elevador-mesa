@@ -11,10 +11,10 @@ altura_total   = 30;   // [20:5:150]
 prof_encaixe   = 12;   // [8:1:40]
 
 /* [Pé da mesa] */
-// Diâmetro real do pé da mesa (meça com paquímetro!)
-diam_pe_mesa   = 50;
-// Folga total no diâmetro (0.4–0.8 para PETG)
-folga          = 0.6;
+// Diâmetro do furo do encaixe, já com margem (medido: 44 mm)
+diam_pe_mesa   = 44;
+// Folga extra no diâmetro (0 = a medida acima já tem margem)
+folga          = 0;
 
 /* [Corpo] */
 // Diâmetro externo no topo (a "borda" de 6 cm)
