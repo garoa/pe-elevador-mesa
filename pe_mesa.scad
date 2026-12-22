@@ -11,8 +11,8 @@ altura_total   = 30;   // [20:5:150]
 prof_encaixe   = 12;   // [8:1:40]
 
 /* [Pé da mesa] */
-// Diâmetro do furo do encaixe, já com margem (medido: 44 mm)
-diam_pe_mesa   = 44;
+// Diâmetro do furo do encaixe, já com margem (pé de 44 mm + 1 mm de margem)
+diam_pe_mesa   = 45;
 // Folga extra no diâmetro (0 = a medida acima já tem margem)
 folga          = 0;
 
